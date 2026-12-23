@@ -14,7 +14,7 @@ export default function Navbar() {
   return (
     <header className="bg-white/90 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
-        <Link to="/" className="flex items-center gap-2 font-extrabold text-xl text-slate-900"><img src="/learnsphere-logo.webp" alt="LearnSphere AI logo" className="h-10 w-10 rounded-xl object-cover shadow-md shadow-indigo-200" />LearnSphere <span className="text-amber-500">AI</span></Link>
+        <Link to="/" className="flex items-center gap-2 font-extrabold text-lg text-slate-900"><img src="/course-recommendation-logo-icon.webp" alt="Course Recommendation System logo" className="h-10 w-10 rounded-xl object-cover shadow-md shadow-indigo-200" />Course Recommendation <span className="text-amber-500">System</span></Link>
         <nav className="hidden md:flex items-center gap-1">
           <NavLink to="/" className={linkCls}>Home</NavLink>
           <NavLink to="/recommend" className={linkCls}>Find Courses</NavLink>

@@ -6,10 +6,10 @@ import { getErrorMessage } from '../services/api'
 import { renderRich } from '../pages/Assistant'
 
 // WhatsApp-style floating AI Assistant: a round button with the
-// LearnSphere logo image sits at the bottom-right of every public page;
+// Course Recommendation System logo image sits at the bottom-right of every public page;
 // clicking it opens a compact chat panel with the AI tutor. The full
 // /assistant page stays untouched for long conversations.
-const WELCOME = 'Assalam-o-Alaikum! I am your LearnSphere AI tutor. Ask me ANYTHING about any subject — or ask me what to learn next.'
+const WELCOME = 'Assalam-o-Alaikum! I am your Course Recommendation System AI tutor. Ask me ANYTHING about any subject — or ask me what to learn next.'
 const CHIPS = ['I want to learn Python', 'What is Machine Learning?', 'Best free courses for Biology?']
 
 export default function AssistantWidget() {
@@ -47,11 +47,11 @@ export default function AssistantWidget() {
         <div className="fixed z-50 bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] max-w-[380px] h-[540px] max-h-[70vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white">
           <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shrink-0">
             <span className="relative shrink-0">
-              <img src="/learnsphere-logo.webp" alt="LearnSphere AI" className="w-10 h-10 rounded-full bg-white object-cover ring-2 ring-white/60" />
+              <img src="/course-recommendation-logo-icon.webp" alt="Course Recommendation System" className="w-10 h-10 rounded-full bg-white object-cover ring-2 ring-white/60" />
               <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-white" />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block font-bold leading-tight truncate">LearnSphere AI Tutor</span>
+              <span className="block font-bold leading-tight truncate">Course Recommendation System Tutor</span>
               <span className="block text-[11px] text-indigo-100">Online — replies instantly</span>
             </span>
             <button onClick={() => setOpen(false)} aria-label="Close chat" className="p-1.5 rounded-full hover:bg-white/20 transition"><X size={18} /></button>
@@ -89,7 +89,7 @@ export default function AssistantWidget() {
       <button onClick={() => setOpen(o => !o)} aria-label="Chat with the AI tutor"
         className="fixed z-50 bottom-5 right-4 sm:right-6 group flex items-center gap-2.5 rounded-full bg-white pl-1.5 pr-4 py-1.5 shadow-xl ring-1 ring-slate-200 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
         <span className="relative shrink-0">
-          <img src="/learnsphere-logo.webp" alt="LearnSphere AI Assistant" className="w-11 h-11 rounded-full object-cover" />
+          <img src="/course-recommendation-logo-icon.webp" alt="Course Recommendation System Assistant" className="w-11 h-11 rounded-full object-cover" />
           <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white" />
         </span>
         <span className="text-left leading-tight">

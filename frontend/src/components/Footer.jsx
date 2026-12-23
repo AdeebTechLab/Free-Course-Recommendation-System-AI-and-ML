@@ -19,8 +19,8 @@ export default function Footer() {
         {/* brand */}
         <div className="md:col-span-2">
           <div className="flex items-center gap-2 font-extrabold text-white text-xl mb-3">
-            <img src="/learnsphere-logo.webp" alt="LearnSphere AI logo" className="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-900/50" />
-            LearnSphere <span className="bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">AI</span>
+            <img src="/course-recommendation-logo-icon.webp" alt="Course Recommendation System logo" className="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-900/50" />
+            Course Recommendation <span className="bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">System</span>
           </div>
           <p className="text-sm leading-relaxed text-slate-400 max-w-md">AI-powered personalized recommendations for genuinely free online courses — matched to your skills, goals and experience level.</p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -56,7 +56,7 @@ export default function Footer() {
       {/* bottom bar */}
       <div className="relative border-t border-white/10 bg-black/30">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-          <span>© {new Date().getFullYear()} LearnSphere AI — All recommended courses are free.</span>
+          <span>© {new Date().getFullYear()} Course Recommendation System — All recommended courses are free.</span>
           <span className="inline-flex items-center gap-1.5"><Sparkles size={13} className="text-fuchsia-400" /> Made with <Heart size={13} className="text-red-500 fill-red-500" /> for learners everywhere</span>
         </div>
       </div>

@@ -8,14 +8,14 @@ from app.database import database_operations as ops
 from app.ml.model_manager import rebuild_recommendation_model
 from app.authentication.security import hash_password
 from app.routes import auth, recommendations, courses, admin, analytics, external
-app=FastAPI(title="LearnSphere AI — Personalized Free Course Recommendation System", version="1.0.0")
+app=FastAPI(title="Course Recommendation System — AI-Powered Personalized Free Course Finder", version="1.0.0")
 origins=[settings.FRONTEND_URL, "http://localhost:5173","http://localhost:3000"] if settings.FRONTEND_URL else ["*"]
 app.add_middleware(CORSMiddleware, allow_origins=list(dict.fromkeys(origins)), allow_origin_regex=r"^http://(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3})(:\d+)?$", allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(auth.router); app.include_router(recommendations.router); app.include_router(courses.router); app.include_router(admin.router); app.include_router(analytics.router); app.include_router(external.router)
 @app.get("/health")
 def health(): return {"status":"ok","service":"course-recommendation-backend"}
 @app.get("/")
-def root(): return {"message":"LearnSphere AI API","docs":"/docs"}
+def root(): return {"message":"Course Recommendation System API","docs":"/docs"}
 def bootstrap_admin():
     if not settings.ADMIN_INITIAL_PASSWORD: return
     db=get_database()

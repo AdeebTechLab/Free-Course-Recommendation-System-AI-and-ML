@@ -27,7 +27,7 @@ API_ROOT = "https://generativelanguage.googleapis.com/v1beta/models"
 CACHE_TTL_SECONDS = 6 * 60 * 60
 _cache = {}
 
-PROMPT = """You are the study-guide engine of LearnSphere AI, a free course recommendation system.
+PROMPT = """You are the study-guide engine of the Course Recommendation System, a free course recommendation platform.
 A student wants to learn the subject: "{topic}" (level: {level}).
 Reply with ONLY valid JSON, no markdown, no extra text, in exactly this shape:
 {{"overview": "2-3 sentence introduction to learning this subject",
@@ -108,19 +108,19 @@ def get_ai_guide(topic, level="Beginner"):
                               params={"key": key}, json=body, timeout=30.0)
             if resp.status_code != 200:
                 # Log Google's own words (body only — never the URL, it holds the key).
-                print(f"[LearnSphere AI] guide {model} HTTP {resp.status_code}: {resp.text[:300]}", flush=True)
+                print(f"[Course Recommendation System] guide {model} HTTP {resp.status_code}: {resp.text[:300]}", flush=True)
                 continue
             candidates = resp.json().get("candidates") or []
             if not candidates:
-                print(f"[LearnSphere AI] guide {model} no candidates: {str(resp.json().get('promptFeedback'))[:200]}", flush=True)
+                print(f"[Course Recommendation System] guide {model} no candidates: {str(resp.json().get('promptFeedback'))[:200]}", flush=True)
                 continue
             parts = candidates[0].get("content", {}).get("parts", [])
             guide = _clean(_extract_json("".join(p.get("text", "") for p in parts if not p.get("thought"))))
             if guide:
                 break
-            print(f"[LearnSphere AI] guide {model} unparsable/empty (finishReason={candidates[0].get('finishReason')})", flush=True)
+            print(f"[Course Recommendation System] guide {model} unparsable/empty (finishReason={candidates[0].get('finishReason')})", flush=True)
         except Exception as exc:
-            print(f"[LearnSphere AI] guide {model} error: {type(exc).__name__}", flush=True)
+            print(f"[Course Recommendation System] guide {model} error: {type(exc).__name__}", flush=True)
             continue
     if guide is None:
         return {"enabled": True, "guide": None}
@@ -133,7 +133,7 @@ def get_ai_guide(topic, level="Beginner"):
     return {"enabled": True, "guide": guide}
 
 
-CHAT_INSTRUCTION = """You are LearnSphere AI, a friendly expert study tutor inside a free course recommendation platform.
+CHAT_INSTRUCTION = """You are the Course Recommendation System AI tutor, a friendly expert study tutor inside a free course recommendation platform.
 Answer ANY study question the student asks — any subject (computer science, AI, software engineering, IT, biology, chemistry, business, anything) — like a helpful AI teacher.
 Rules:
 - Use simple, clear English; structure answers with short paragraphs and simple lists using "- " at line starts.
@@ -169,20 +169,20 @@ def chat_with_ai(message, history=None):
                               params={"key": key}, json=body, timeout=45.0)
             if resp.status_code != 200:
                 # Log Google's own words (body only — never the URL, it holds the key).
-                print(f"[LearnSphere AI] chat {model} HTTP {resp.status_code}: {resp.text[:300]}", flush=True)
+                print(f"[Course Recommendation System] chat {model} HTTP {resp.status_code}: {resp.text[:300]}", flush=True)
                 continue
             candidates = resp.json().get("candidates") or []
             if not candidates:
-                print(f"[LearnSphere AI] chat {model} no candidates: {str(resp.json().get('promptFeedback'))[:200]}", flush=True)
+                print(f"[Course Recommendation System] chat {model} no candidates: {str(resp.json().get('promptFeedback'))[:200]}", flush=True)
                 continue
             parts = candidates[0].get("content", {}).get("parts", [])
             # Join only real answer parts — never the model's thought parts.
             reply = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
             if reply:
                 return {"enabled": True, "reply": reply[:6000]}
-            print(f"[LearnSphere AI] chat {model} empty reply (finishReason={candidates[0].get('finishReason')})", flush=True)
+            print(f"[Course Recommendation System] chat {model} empty reply (finishReason={candidates[0].get('finishReason')})", flush=True)
         except Exception as exc:
-            print(f"[LearnSphere AI] chat {model} error: {type(exc).__name__}", flush=True)
+            print(f"[Course Recommendation System] chat {model} error: {type(exc).__name__}", flush=True)
             continue
     # Never return an empty reply: the UI reads "" as a total failure.
     return {"enabled": True,

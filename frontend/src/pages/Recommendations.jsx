@@ -129,7 +129,7 @@ export default function Recommendations() {
   useEffect(() => {
     if (!searched) return
     const t = setTimeout(async () => {
-      try { const data = await getCourses({ ...filters, limit: 50 }); setBrowse(data.courses || []) } catch { /* keep results */ }
+      try { const data = await getCourses({ ...filters, limit: 10 }); setBrowse((data.courses || []).slice(0, 10)) } catch { /* keep results */ }
     }, 400)
     return () => clearTimeout(t)
   }, [filters, searched])

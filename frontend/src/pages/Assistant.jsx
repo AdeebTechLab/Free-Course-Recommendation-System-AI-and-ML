@@ -29,7 +29,7 @@ export function renderRich(text) {
 
 export default function Assistant() {
   const [messages, setMessages] = useState([
-    { role: 'model', text: 'Assalam-o-Alaikum! I am your LearnSphere AI tutor. Ask me ANYTHING about any subject — Computer Science, AI, Biology, Business, anything — or ask me what to learn next.' },
+    { role: 'model', text: 'Assalam-o-Alaikum! I am your Course Recommendation System AI tutor. Ask me ANYTHING about any subject — Computer Science, AI, Biology, Business, anything — or ask me what to learn next.' },
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)

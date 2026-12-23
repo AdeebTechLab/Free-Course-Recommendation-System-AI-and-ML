@@ -14,7 +14,7 @@ const categories = [
   { icon: Cloud, name: 'Cloud Computing', desc: 'AWS, Azure & Google Cloud' },
   { icon: Smartphone, name: 'Mobile Development', desc: 'Android, iOS & Flutter' },
 ]
-const stepColors = ['bg-indigo-100 text-indigo-600', 'bg-amber-100 text-amber-600', 'bg-violet-100 text-violet-600', 'bg-amber-100 text-amber-600']
+const stepColors = ['bg-amber-100 text-amber-600', 'bg-orange-100 text-orange-500', 'bg-amber-100 text-amber-600', 'bg-orange-100 text-orange-500']
 const steps = [
   { icon: Target, title: '1. Tell us about you', desc: 'Type your skills or any topic — like a Google search. The AI detects your subject automatically.' },
   { icon: Sparkles, title: '2. AI understands you', desc: 'Our ML engine turns your answers into a profile and compares it with every free course.' },
@@ -46,19 +46,28 @@ export default function Home() {
           <p className="text-indigo-100 text-lg max-w-2xl mx-auto lg:mx-0 mb-8">Stop wasting hours searching scattered websites. Tell us your skills and goals, and our AI recommends the most relevant free courses from top platforms — in seconds.</p>
           <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
             <Link to="/recommend" className="inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-bold px-8 py-4 rounded-xl hover:from-amber-300 hover:to-orange-300 transition shadow-lg shadow-amber-500/30 text-lg">Start Learning — It's Free</Link>
-            <a href="#how-it-works" className="inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-white/10 border border-white/25 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/20 transition text-lg">How It Works</a>
+            <a href="#how-it-works" className="inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-white/10 border border-white/25 text-white font-semibold px-8 py-4 rounded-xl hover:bg-amber-400 hover:text-slate-900 hover:border-amber-300 transition text-lg">How It Works</a>
           </div>
           <div className="flex flex-wrap justify-center lg:justify-start gap-6 mt-10 text-sm text-indigo-100"><span><span className="text-amber-300 font-bold">✓</span> 100% Free Courses</span><span><span className="text-amber-300 font-bold">✓</span> Personalized by AI</span><span><span className="text-amber-300 font-bold">✓</span> Top 5–10 Matches</span><span><span className="text-amber-300 font-bold">✓</span> No Sign-up Needed</span></div>
           </div>
           <div className="relative anim-fade-up anim-delay-2 mt-4 lg:mt-0 lg:col-span-5">
             <div className="relative mx-auto w-64 h-64 sm:w-80 sm:h-80 lg:w-[26rem] lg:h-[26rem]">
               <div className="absolute -inset-6 bg-gradient-to-tr from-amber-400/40 via-fuchsia-500/30 to-indigo-500/40 rounded-full blur-2xl" />
-              <div className="absolute -inset-3 rounded-full border-2 border-dashed border-white/30" />
+              <div className="absolute -inset-3 rounded-full border-2 border-dashed border-amber-300/60" />
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-400 via-fuchsia-500 to-indigo-500 p-[5px] shadow-2xl">
-                <img src="/learnsphere-banner.png" alt="LearnSphere AI — AI-Powered Personalized Free Course Recommendation System" className="w-full h-full rounded-full object-cover object-[68%_center] border-4 border-white/40" />
+                <img src="/confused-student.png" alt="A confused student choosing between Python, Machine Learning, Web Development, Data Science and Cyber Security — the Course Recommendation System helps you choose the right free course" className="w-full h-full rounded-full object-cover object-[42%_center] border-4 border-white/40" />
               </div>
               <div className="absolute -bottom-4 -left-4 sm:-left-10 bg-white text-slate-800 rounded-2xl shadow-xl px-5 py-3.5 hidden sm:flex items-center gap-3"><span className="text-2xl font-extrabold text-amber-500">{live.courses}</span><span className="text-sm font-semibold leading-tight">Curated Free<br/>Courses</span></div>
-              <div className="absolute -top-3 -right-2 sm:-right-8 bg-white text-slate-800 rounded-2xl shadow-xl px-4 py-2.5 hidden sm:flex items-center gap-2 text-sm font-semibold"><Sparkles size={16} className="text-indigo-600"/> AI-Powered Matching</div>
+              {[
+                { icon: Code2, name: 'Python', pos: '-top-4 left-6', delay: '0s' },
+                { icon: Brain, name: 'Machine Learning', pos: '-top-3 -right-3 sm:-right-8', delay: '0.6s' },
+                { icon: Globe, name: 'Web Development', pos: 'top-[30%] -left-3 sm:-left-10', delay: '1.1s' },
+                { icon: Database, name: 'Data Science', pos: 'top-[38%] -right-3 sm:-right-10', delay: '0.3s' },
+                { icon: Shield, name: 'Cyber Security', pos: 'bottom-[15%] -right-2 sm:-right-6', delay: '0.9s' },
+              ].map(c => (
+                <Link key={c.name} to="/recommend" style={{ animationDelay: c.delay }} className={`anim-float absolute ${c.pos} hidden sm:inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/30 text-white text-[13px] font-bold px-3.5 py-2 shadow-lg hover:bg-amber-400 hover:text-slate-900 hover:border-amber-300 transition-colors z-10`}><c.icon size={14} className="text-amber-300" />{c.name}</Link>
+              ))}
+                                          
             </div>
           </div>
         </div>
@@ -81,7 +90,7 @@ export default function Home() {
 
 
       <section className="max-w-7xl mx-auto px-4 pb-16">
-        <h2 className="text-3xl font-bold text-center mb-2">Why LearnSphere AI</h2>
+        <h2 className="text-3xl font-bold text-center mb-2">Why the Course Recommendation System</h2>
         <div className="mx-auto h-1 w-16 rounded bg-gradient-to-r from-amber-400 to-orange-400 mb-10" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="card text-center hover:shadow-lg hover:-translate-y-1 transition"><div className="mx-auto w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4"><BadgeCheck size={26}/></div><h3 className="font-bold mb-2">100% Free, Always</h3><p className="text-sm text-slate-500">Every recommended course can be accessed completely free — no hidden paywalls.</p></div>
@@ -102,7 +111,7 @@ export default function Home() {
 
       <section className="max-w-7xl mx-auto px-4 py-16">
         <h2 className="text-3xl font-bold text-center mb-2">Popular Learning Categories</h2><div className="mx-auto h-1 w-16 rounded bg-gradient-to-r from-amber-400 to-orange-400 mb-8" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{categories.map((c,i)=>(<Link key={c.name} to="/recommend" className="card hover:shadow-lg hover:-translate-y-0.5 transition"><c.icon className={`${i % 2 ? "text-amber-500" : "text-indigo-600"} mb-3`} size={28}/><h3 className="font-bold">{c.name}</h3><p className="text-sm text-slate-500">{c.desc}</p></Link>))}</div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{categories.map((c,i)=>(<Link key={c.name} to="/recommend" className="card group hover:shadow-lg hover:-translate-y-0.5 hover:border-amber-300 transition"><c.icon className={`${i % 2 ? "text-amber-500" : "text-indigo-600"} mb-3`} size={28}/><h3 className="font-bold group-hover:text-amber-600 transition-colors">{c.name}</h3><p className="text-sm text-slate-500">{c.desc}</p></Link>))}</div>
       </section>
 
 
@@ -110,13 +119,25 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 pb-16">
         <h2 className="text-3xl font-bold text-center mb-2">Explore All Subjects</h2>
         <div className="mx-auto h-1 w-16 rounded bg-gradient-to-r from-amber-400 to-orange-400 mb-8" />
-        <div className="flex flex-wrap justify-center gap-2.5">
-          {(subjectList.length ? subjectList : categories.map(c => c.name)).map(s => (
-            <Link key={s} to="/recommend" className="px-4 py-2 rounded-full border border-indigo-200 bg-white text-indigo-700 font-semibold text-sm hover:bg-amber-100 hover:border-amber-300 hover:text-amber-700 transition shadow-sm">{s}</Link>
-          ))}
-        </div>
-        <p className="text-center text-sm text-slate-500 mt-5">This list is live — every subject the admin adds appears here automatically.</p>
-      </section>
+        {(() => {
+          const all = subjectList.length ? subjectList : categories.map(c => c.name)
+          const third = Math.ceil(all.length / 3)
+          const rows = [all.slice(0, third), all.slice(third, third * 2), all.slice(third * 2)]
+          return (
+            <div className="marquee-mask space-y-3">
+              {rows.map((items, r) => items.length > 0 && (
+                <div key={r} className="overflow-hidden py-0.5">
+                  <div className={`marquee-track ${r === 1 ? 'marquee-right' : 'marquee-left'}`} style={{ animationDuration: `${100 + r * 20}s` }}>
+                    {[...items, ...items].map((s, i) => (
+                      <Link key={`${s}-${i}`} to="/recommend" className="mx-1 shrink-0 whitespace-nowrap px-4 py-2 rounded-full border border-indigo-200 bg-white text-indigo-700 font-semibold text-sm hover:bg-amber-100 hover:border-amber-300 hover:text-amber-700 transition shadow-sm">{s}</Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        })()}
+              </section>
       <section className="max-w-7xl mx-auto px-4 pb-16">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white px-6 py-12 text-center">
           <div className="pointer-events-none absolute -top-20 left-1/4 h-56 w-56 rounded-full bg-indigo-600/30 blur-3xl" />

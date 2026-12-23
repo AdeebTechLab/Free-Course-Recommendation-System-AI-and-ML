@@ -15,7 +15,7 @@ export default class ErrorBoundary extends Component {
           <div className="card">
             <div className="mx-auto w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mb-4"><AlertTriangle size={26} /></div>
             <h1 className="text-2xl font-bold mb-2">Something went wrong on this page</h1>
-            <p className="text-sm text-slate-500 mb-4">The rest of LearnSphere AI is fine. This message is the exact error — you can screenshot it for support:</p>
+            <p className="text-sm text-slate-500 mb-4">The rest of the Course Recommendation System is fine. This message is the exact error — you can screenshot it for support:</p>
             <pre className="text-left text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-x-auto text-red-700 mb-6">{String(this.state.error && this.state.error.message ? this.state.error.message : this.state.error)}</pre>
             <div className="flex flex-wrap justify-center gap-3">
               <button onClick={() => window.location.reload()} className="btn-primary"><RotateCcw size={16} /> Reload Page</button>

@@ -1,6 +1,6 @@
-# LearnSphere AI — AI-Powered Personalized Free Course Recommendation System
+# Course Recommendation System — AI-Powered Personalized Free Course Finder
 
-![LearnSphere AI Banner](frontend/public/learnsphere-banner.png)
+![Course Recommendation System](frontend/public/course-recommendation-logo.webp)
 
 ## 1. Project Overview
 Beginners waste hours searching scattered platforms for a suitable free course. This system takes a learner's **current skills, learning goals, experience level and preferred subject** and returns the **Top 5–10 most relevant free courses**, ranked by a real Machine Learning model — not hardcoded lists.
@@ -133,7 +133,7 @@ User accounts with saved learning paths, hybrid collaborative filtering, course 
 
 ## 23. All-Subject AI Layers (Auto-Detect, Gemini, YouTube)
 
-LearnSphere answers in three layers, so ANY subject gets help — not only
+The Course Recommendation System answers in three layers, so ANY subject gets help — not only
 the subjects stored in the catalog:
 
 1. **Catalog ML (TF-IDF + Cosine Similarity)** — real courses with match
